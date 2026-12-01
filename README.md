@@ -59,11 +59,13 @@ pytest -v --html=reports/reporte.html
 
 ## Estructura del proyecto
 
+```text
 proyecto-final-automation-testing-angeles-marlene-britez/
+
 ├── data/                  # Datos de prueba externos
 │   └── login.csv
 
-├── pages/                 # Implementación Page Object Model
+├── pages/                 # Implementación del patrón Page Object Model
 │   └── login_page.py
 
 ├── reports/               # Reportes HTML y capturas
@@ -88,6 +90,7 @@ proyecto-final-automation-testing-angeles-marlene-britez/
 ├── pytest.ini             # Configuración de Pytest
 
 └── .gitignore             # Archivos ignorados por Git
+```
 
 ### Casos de prueba implementados:
 01_test_login.py
