@@ -1,4 +1,4 @@
-# Pre-entrega Automation Testing – Angeles Marlene Britez
+# Proyecto Final Automation Testing – Angeles Marlene Britez
 
 ## Propósito del proyecto
 Este proyecto automatiza pruebas funcionales del sitio Sauce demo utilizando Python y Selenium.  
@@ -16,7 +16,10 @@ La automatización permite detectar errores de forma rápida, repetible y confia
 - Python 
 - Selenium WebDriver  
 - ChromeDriver  
-- Pytest  
+- Pytest
+- Requests
+- Git
+- GitHub  
 - pytest-html (para reportes HTML)  
 
 ---
@@ -36,6 +39,10 @@ pip install pytest
 ```bash
 pip install pytest-html
 ```
+- Instalar Requests:
+```bash
+pip install requests
+```
 
 ### Ejecución de las pruebas:
 #### Ejecutar todos los tests:
@@ -52,22 +59,29 @@ pytest -v --html=reports/reporte.html
 
 ## Estructura del proyecto
 
-pre-entrega-automation-testing-marlene-britez/
+proyecto-final-automation-testing-angeles-marlene-britez/
+│
+├── data/                  # Datos de prueba externos
+│   └── login.csv
 │
 ├── reports/              # Reportes HTML y capturas
 │   ├── reporte.html
 │   └── screenshots/
 │       └── error.png (ejemplo)
+
 ├── tests/                # Casos de prueba automatizados
 │   ├── 01_test_login.py
 │   ├── 02_test_catalogo.py
 │   ├── 03_test_carrito.py
 │   └── 04_test_adicionales.py
 │
-├── utils/                # Funciones auxiliares
-│   └── helpers.py
+├── utils/                # Funciones auxiliares y lectura de datos
+│   ├── helpers.py        # Login reutilizable y capturas
+│   └── datos.py          # Lectura de datos desde CSV
+│  
+├── pytest.ini            # Configuración de Pytest
 │
-└── .gitignore
+└── .gitignore            # Archivos ignorados por Git
 
 ### Casos de prueba implementados:
 01_test_login.py
@@ -116,3 +130,25 @@ Genera una captura cuando el test finaliza correctamente.
 captura_error(driver, nombre_test)
 Genera una captura automática cuando ocurre una excepción.
 Las capturas se guardan en: reports/screenshots/
+
+### Parametrización y datos externos
+Se implementó parametrización mediante Pytest utilizando datos externos almacenados en un archivo CSV.
+
+Archivo utilizado:
+ data/login.csv
+
+La prueba de login se ejecuta automáticamente para múltiples escenarios utilizando:
+@pytest.mark.parametrize(...)
+Escenarios cubiertos:
+- Login exitoso
+- Usuario bloqueado
+- Credenciales inválidas
+- Usuario sin contraseña
+- Contraseña sin usuario
+
+
+La lectura del archivo CSV se realiza mediante la función:
+leer_csv_login()
+ubicada en:
+utils/datos.py
+
