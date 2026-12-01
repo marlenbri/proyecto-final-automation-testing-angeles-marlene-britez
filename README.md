@@ -60,27 +60,34 @@ pytest -v --html=reports/reporte.html
 ## Estructura del proyecto
 
 proyecto-final-automation-testing-angeles-marlene-britez/
-│
 ├── data/                  # Datos de prueba externos
 │   └── login.csv
-│
-├── reports/              # Reportes HTML y capturas
+
+├── pages/                 # Implementación Page Object Model
+│   └── login_page.py
+
+├── reports/               # Reportes HTML y capturas
 │   ├── reporte.html
 │   └── screenshots/
 │       └── error.png (ejemplo)
-├── tests/                # Casos de prueba automatizados
+
+├── tests/                 # Casos de prueba automatizados
 │   ├── 01_test_login.py
 │   ├── 02_test_catalogo.py
 │   ├── 03_test_carrito.py
-│   └── 04_test_adicionales.py
-│
-├── utils/                # Funciones auxiliares y lectura de datos
-│   ├── helpers.py        # Login reutilizable y capturas
-│   └── datos.py          # Lectura de datos desde CSV
-│  
-├── pytest.ini            # Configuración de Pytest
-│
-└── .gitignore            # Archivos ignorados por Git
+│   ├── 04_test_adicionales.py
+│   └── api/
+│       ├── test_get_users.py
+│       ├── test_post_user.py
+│       └── test_delete_user.py
+
+├── utils/                 # Funciones auxiliares y lectura de datos
+│   ├── helpers.py
+│   └── datos.py
+
+├── pytest.ini             # Configuración de Pytest
+
+└── .gitignore             # Archivos ignorados por Git
 
 ### Casos de prueba implementados:
 01_test_login.py
