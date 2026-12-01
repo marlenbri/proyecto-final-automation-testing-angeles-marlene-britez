@@ -68,7 +68,6 @@ proyecto-final-automation-testing-angeles-marlene-britez/
 │   ├── reporte.html
 │   └── screenshots/
 │       └── error.png (ejemplo)
-
 ├── tests/                # Casos de prueba automatizados
 │   ├── 01_test_login.py
 │   ├── 02_test_catalogo.py
