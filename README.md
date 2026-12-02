@@ -45,13 +45,21 @@ pip install requests
 ```
 
 ### Ejecución de las pruebas:
-#### Ejecutar todos los tests:
+#### Ejecutar todos los tests UI
 ```bash
-pytest -v
+pytest tests/01_test_login.py tests/02_test_catalogo.py tests/03_test_carrito.py tests/04_test_adicionales.py -v
 ```
-#### Ejecutar los test con reporte HTML:
+#### Ejecutar todos los tests API:
 ```bash
-pytest -v --html=reports/reporte.html
+pytest tests/api -v
+```
+#### Generar reporte HTML de los tests UI:
+```bash
+pytest tests/01_test_login.py tests/02_test_catalogo.py tests/03_test_carrito.py tests/04_test_adicionales.py -v --html=reports/reporte_ui.html
+```
+#### Generar reporte HTML de los tests API:
+```bash
+pytest tests/api -v --html=reports/reporte_api.html
 ```
 
 
